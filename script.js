@@ -1,0 +1,8 @@
+const menuButton=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+menuButton?.addEventListener('click',()=>{const expanded=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!expanded));nav.classList.toggle('open',!expanded)});
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton?.setAttribute('aria-expanded','false')}));
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!reduceMotion){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('leadForm')?.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget);const name=String(data.get('name')||'').trim();const car=String(data.get('car')||'').trim();const direction=String(data.get('direction')||'');const budget=String(data.get('budget')||'').trim();const message=[`Здравствуйте! Меня зовут ${name}.`,`Ищу автомобиль: ${car}.`,`Направление: ${direction}.`,budget?`Бюджет: ${budget} ₽.`:'', 'Подскажите, пожалуйста, какие есть варианты и дальнейшие шаги.'].filter(Boolean).join('\n');window.open(`https://wa.me/79940160746?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');});
